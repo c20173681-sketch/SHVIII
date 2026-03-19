@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Shviii ❤️</title>
+
+<style>
+body {margin:0;font-family:sans-serif;overflow:hidden;}
+.slide{
+  position:absolute;width:100%;height:100%;
+  display:none;justify-content:center;align-items:center;
+  flex-direction:column;text-align:center;color:white;padding:20px;
+}
+.active{display:flex;animation:fade 0.6s ease;}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+button{
+  padding:12px 20px;border-radius:20px;border:none;
+  margin-top:20px;background:white;color:black;cursor:pointer;
+}
+input{padding:8px;margin:5px;border-radius:8px;border:none}
+
+/* backgrounds */
+.s1{background:#ff758c;}
+.s2{background:#6a11cb;}
+.s3{background:#ff9966;}
+.s4{background:#00c9ff;}
+.s5{background:#fc466b;}
+.s6{background:#ff9a9e;}
+.s7{background:black;}
+.s8{background:#222;}
+.s9{background:#111;}
+.s10{background:#000;}
+
+/* hearts */
+.heart{position:absolute;color:red;animation:float 4s linear infinite;}
+@keyframes float{0%{transform:translateY(100vh);}100%{transform:translateY(-10vh);}}
+
+/* blast */
+.blast{position:absolute;width:10px;height:10px;background:yellow;border-radius:50%;
+animation:explode 0.6s linear;}
+@keyframes explode{to{transform:scale(10);opacity:0;}}
+</style>
+
+</head>
+
+<body>
+
+<!-- 1 -->
+<div class="slide s1 active">
+<h1>Happy 3rd Anniversary ❤️🥺</h1>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- 2 LOVE LETTER -->
+<div class="slide s2">
+<p>
+21/03/2024 💖<br>
+The day I proposed you… best decision of my life.<br><br>
+
+We are long distance… we fight… we argue…<br>
+but still… YOU stay 🥺❤️<br><br>
+
+The way you take care of me…<br>
+my health, my food, everything…<br>
+no one has ever done that… not even my mom 💔➡️❤️<br><br>
+
+Hatttttt 😤❤️ (our cute way 😚)<br><br>
+
+Sardar Baug 🌸 first hug 🤗<br>
+25/09/2024 💋 first kiss… you are too good 😭❤️<br><br>
+
+Hillock moments ⛰️✨ just US.<br><br>
+
+I WILL NEVER LEAVE YOU ❤️
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- 3 -->
+<div class="slide s3">
+<h2>Oyeeeee 😤❤️</h2>
+<p>Don’t look so cuteeeee 😭😂</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- 4 -->
+<div class="slide s4">
+<p>
+Tane kai rite samjavu… ❤️<br>
+Tu ketli khaas lage che…<br>
+Mara chopda na chella pane lakhayeli vaat lage che tu…
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- 5 GAME -->
+<div class="slide s5">
+<h2>Stone Paper Scissors 😏</h2>
+<input id="choice" placeholder="stone / paper / scissors">
+<button onclick="game()">Submit</button>
+<p id="g"></p>
+</div>
+
+<!-- 6 PROPOSAL -->
+<div class="slide s6">
+<h2>I like you Shviii ❤️</h2>
+<h3>Will you be my gf? 😏</h3>
+<button onclick="yes()">YES ❤️</button>
+<button id="noBtn" onclick="no()">NO 😤</button>
+</div>
+
+<!-- 7 SONG -->
+<div class="slide s7">
+<h2>Now feel this 🎶❤️</h2>
+<button onclick="playMusic();next()">Play Song</button>
+</div>
+
+<!-- 8 PUZZLE -->
+<div class="slide s8">
+<h2>Our Memories Game 🧩</h2>
+
+<input id="q1" placeholder="First hug place"><br>
+<input id="q2" placeholder="First kiss month"><br>
+<input id="q3" placeholder="Breakfast"><br>
+<input id="q4" placeholder="Best stay place"><br>
+
+<button onclick="check()">Submit</button>
+<p id="p"></p>
+</div>
+
+<!-- 9 EMO -->
+<div class="slide s9">
+<h2>
+Forever 11:59 ❤️<br><br>
+That moment I understood what 1 minute means…<br>
+21/03/2024 💖<br><br>
+
+Okay birthday hai… BUT 😤<br>
+Party toh deni padegi 😏😂
+</h2>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- 10 FINAL -->
+<div class="slide s10">
+<h1>GO TO WHATSAPP HATTTTTT 😤❤️</h1>
+</div>
+
+<script>
+
+let c=0;
+let slides=document.querySelectorAll(".slide");
+
+function next(){
+  slides[c].classList.remove("active");
+  c++;
+  slides[c].classList.add("active");
+}
+
+// GAME
+function game(){
+  let v=document.getElementById("choice").value.toLowerCase();
+  let r=document.getElementById("g");
+
+  if(v==="stone") r.innerText="I WIN 😏❤️";
+  else if(v==="scissors") r.innerText="You win 😤❤️";
+  else r.innerText="Tie 😄";
+
+  setTimeout(next,1500);
+}
+
+// YES
+function yes(){
+  for(let i=0;i<60;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerText="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  }
+  setTimeout(next,1500);
+}
+
+// NO
+function no(){
+  let btn=document.getElementById("noBtn");
+
+  let b=document.createElement("div");
+  b.className="blast";
+  b.style.left=btn.offsetLeft+"px";
+  b.style.top=btn.offsetTop+"px";
+  document.body.appendChild(b);
+
+  btn.style.position="absolute";
+  btn.style.top=Math.random()*80+"%";
+  btn.style.left=Math.random()*80+"%";
+
+  setTimeout(()=>b.remove(),600);
+}
+
+// MUSIC
+function playMusic(){
+  let iframe=document.createElement("iframe");
+  iframe.src="https://www.youtube.com/embed/mt9xg0mmt28?autoplay=1&loop=1&playlist=mt9xg0mmt28";
+  iframe.width="0";iframe.height="0";
+  iframe.allow="autoplay";
+  document.body.appendChild(iframe);
+}
+
+// PUZZLE
+function check(){
+  let a=document.getElementById("q1").value.toLowerCase();
+  let b=document.getElementById("q2").value.toLowerCase();
+  let c=document.getElementById("q3").value.toLowerCase();
+  let d=document.getElementById("q4").value.toLowerCase();
+
+  if(a.includes("sardar") && b.includes("sept") && c.includes("dal") && d.includes("hillock")){
+    document.getElementById("p").innerText="Perfecttt 😭❤️";
+    setTimeout(next,2000);
+  } else {
+    document.getElementById("p").innerText="Try again 😏❤️";
+  }
+}
+
+</script>
+
+</body>
+</html>
